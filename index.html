@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>N-BOT // Smart Voice Assistant</title>
-  <!-- Nothing-style Dot Matrix & Monospace Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -18,11 +17,23 @@
     <header class="top-bar">
       <div class="brand">
         <span class="dot red"></span>
-        <h1>N-BOT <span class="version">OS 1.0</span></h1>
+        <h1>N-BOT <span class="version">OS 2.0</span></h1>
       </div>
-      <div class="status-pill" id="statusPill">
-        <span class="pulse-dot"></span>
-        <span id="statusText">IDLE // TAP BOT TO SPEAK</span>
+
+      <div class="header-controls">
+        <select id="langSelect" class="lang-select" aria-label="Select Language">
+          <option value="en-IN">EN (English)</option>
+          <option value="hi-IN">HI (Hindi / Hinglish)</option>
+          <option value="bn-IN">BN (Bengali)</option>
+          <option value="ta-IN">TA (Tamil)</option>
+          <option value="te-IN">TE (Telugu)</option>
+          <option value="mr-IN">MR (Marathi)</option>
+        </select>
+
+        <div class="status-pill" id="statusPill">
+          <span class="pulse-dot"></span>
+          <span id="statusText">IDLE</span>
+        </div>
       </div>
     </header>
 
@@ -78,7 +89,7 @@
       </div>
       <div id="chatLog" class="chat-log">
         <div class="msg bot">
-          <span class="tag">[N-BOT]</span> Ready. Tap my face and ask time, date, Wikipedia info, or say "Open YouTube".
+          <span class="tag">[N-BOT]</span> Ready! Upar se language chunein aur mere face par tap karke bolein. Time, Date, Math, Jokes, Open YouTube/Google/GitHub, aur Wikipedia search sab ready hai.
         </div>
       </div>
     </section>
@@ -87,8 +98,10 @@
     <footer class="quick-chips">
       <button class="chip" data-cmd="What is the time?">TIME</button>
       <button class="chip" data-cmd="What is today's date?">DATE</button>
-      <button class="chip" data-cmd="Open YouTube">OPEN YOUTUBE</button>
-      <button class="chip" data-cmd="Who is Albert Einstein?">WIKIPEDIA</button>
+      <button class="chip" data-cmd="Tell me a joke">JOKE</button>
+      <button class="chip" data-cmd="25 plus 19">MATH</button>
+      <button class="chip" data-cmd="Who is APJ Abdul Kalam?">WIKIPEDIA</button>
+      <button class="chip" data-cmd="Open YouTube">YOUTUBE</button>
     </footer>
   </main>
 
