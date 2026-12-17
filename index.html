@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N-BOT // Smart Voice Assistant</title>
+  <!-- Nothing-style Dot Matrix & Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-bg"></div>
+
+  <main class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot red"></span>
+        <h1>N-BOT <span class="version">OS 1.0</span></h1>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="pulse-dot"></span>
+        <span id="statusText">IDLE // TAP BOT TO SPEAK</span>
+      </div>
+    </header>
+
+    <!-- Interactive Character Stage -->
+    <section class="character-stage">
+      <div class="radar-ring ring-1"></div>
+      <div class="radar-ring ring-2"></div>
+
+      <button id="botButton" class="bot-wrapper idle" aria-label="Activate Voice Assistant" title="Click to Speak">
+        <svg id="botSvg" viewBox="0 0 240 240" width="220" height="220">
+          <!-- Antenna -->
+          <line x1="120" y1="22" x2="120" y2="48" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+          <circle id="antennaTip" cx="120" cy="18" r="6" fill="#ff2a2a" />
+
+          <!-- Side Ear Pods -->
+          <rect class="ear left-ear" x="28" y="95" width="14" height="50" rx="7" fill="#1e1e22" stroke="#ffffff" stroke-width="2" />
+          <rect class="ear right-ear" x="198" y="95" width="14" height="50" rx="7" fill="#1e1e22" stroke="#ffffff" stroke-width="2" />
+
+          <!-- Outer Head Shell -->
+          <rect x="44" y="50" width="152" height="136" rx="34" fill="#111114" stroke="#ffffff" stroke-width="2.5" />
+
+          <!-- Inner Visor Screen -->
+          <rect id="visor" x="60" y="68" width="120" height="96" rx="22" fill="#070709" stroke="#2d2d34" stroke-width="2" />
+
+          <!-- Eyes Group -->
+          <g id="eyesGroup">
+            <rect id="leftEye" x="82" y="96" width="22" height="26" rx="8" fill="#ffffff" />
+            <rect id="rightEye" x="136" y="96" width="22" height="26" rx="8" fill="#ffffff" />
+          </g>
+
+          <!-- Mouth / Voice Visualizer Bars -->
+          <g id="mouthGroup">
+            <rect class="v-bar" x="94" y="138" width="6" height="8" rx="3" fill="#ff2a2a" />
+            <rect class="v-bar" x="105" y="138" width="6" height="8" rx="3" fill="#ffffff" />
+            <rect class="v-bar" x="117" y="138" width="6" height="8" rx="3" fill="#ff2a2a" />
+            <rect class="v-bar" x="129" y="138" width="6" height="8" rx="3" fill="#ffffff" />
+            <rect class="v-bar" x="140" y="138" width="6" height="8" rx="3" fill="#ff2a2a" />
+          </g>
+
+          <!-- Base Collar -->
+          <rect x="86" y="194" width="68" height="12" rx="6" fill="#1e1e22" stroke="#555" stroke-width="1.5" />
+        </svg>
+      </button>
+
+      <p class="hint-text" id="activityCaption">Bot is chilling... click the character to talk</p>
+    </section>
+
+    <!-- Live Transcript & Response Box -->
+    <section class="console-box">
+      <div class="console-header">
+        <span>VOICE LOG</span>
+        <button id="clearBtn" class="mini-btn">CLEAR</button>
+      </div>
+      <div id="chatLog" class="chat-log">
+        <div class="msg bot">
+          <span class="tag">[N-BOT]</span> Ready. Tap my face and ask time, date, Wikipedia info, or say "Open YouTube".
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Sample Commands -->
+    <footer class="quick-chips">
+      <button class="chip" data-cmd="What is the time?">TIME</button>
+      <button class="chip" data-cmd="What is today's date?">DATE</button>
+      <button class="chip" data-cmd="Open YouTube">OPEN YOUTUBE</button>
+      <button class="chip" data-cmd="Who is Albert Einstein?">WIKIPEDIA</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
