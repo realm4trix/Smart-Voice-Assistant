@@ -26,7 +26,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Dotted Matrix Background (Nothing Vibe) */
 .grid-bg {
   position: fixed;
   inset: 0;
@@ -38,7 +37,7 @@ body {
 
 .app-shell {
   width: 100%;
-  max-width: 540px;
+  max-width: 560px;
   background: rgba(18, 18, 22, 0.92);
   border: 1px solid var(--border);
   border-radius: 28px;
@@ -52,6 +51,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   padding-bottom: 14px;
   border-bottom: 1px dashed var(--border);
@@ -65,12 +65,12 @@ body {
 
 .brand h1 {
   font-family: 'DotGothic16', sans-serif;
-  font-size: 1.45rem;
+  font-size: 1.4rem;
   letter-spacing: 2px;
 }
 
 .version {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
@@ -82,12 +82,35 @@ body {
   box-shadow: 0 0 10px var(--accent);
 }
 
-.status-pill {
+.header-controls {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.lang-select {
+  background: #19191f;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 12px;
   font-family: 'DotGothic16', sans-serif;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select:focus {
+  border-color: var(--cyan);
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'DotGothic16', sans-serif;
+  font-size: 0.8rem;
   letter-spacing: 1px;
   padding: 6px 12px;
   border-radius: 999px;
@@ -109,7 +132,7 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 26px 0 16px;
+  padding: 26px 0 14px;
 }
 
 .radar-ring {
@@ -138,20 +161,14 @@ body {
   animation: floatBot 3.4s ease-in-out infinite;
 }
 
-.bot-wrapper:hover {
-  transform: scale(1.04);
-}
-
-.bot-wrapper:active {
-  transform: scale(0.97);
-}
+.bot-wrapper:hover { transform: scale(1.04); }
+.bot-wrapper:active { transform: scale(0.97); }
 
 @keyframes floatBot {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-8px); }
 }
 
-/* Eye Blink & Look Transitions */
 #leftEye, #rightEye, #eyesGroup {
   transition: all 0.22s ease;
   transform-origin: center;
@@ -162,13 +179,8 @@ body {
   transform: scaleY(0.12);
 }
 
-.look-left #eyesGroup {
-  transform: translateX(-8px);
-}
-
-.look-right #eyesGroup {
-  transform: translateX(8px);
-}
+.look-left #eyesGroup { transform: translateX(-8px); }
+.look-right #eyesGroup { transform: translateX(8px); }
 
 .happy-eyes #leftEye,
 .happy-eyes #rightEye {
@@ -177,36 +189,15 @@ body {
   fill: var(--cyan);
 }
 
-/* Listening State */
-.bot-wrapper.listening ~ .radar-ring,
-.listening .radar-ring {
-  border-color: var(--accent);
-}
-
-.bot-wrapper.listening #visor {
-  stroke: var(--accent);
-}
-
+.bot-wrapper.listening ~ .radar-ring { border-color: var(--accent); }
+.bot-wrapper.listening #visor { stroke: var(--accent); }
 .bot-wrapper.listening #leftEye,
-.bot-wrapper.listening #rightEye {
-  fill: var(--accent);
-  height: 30px;
-}
+.bot-wrapper.listening #rightEye { fill: var(--accent); height: 30px; }
+.bot-wrapper.listening .ear { stroke: var(--accent); }
+.bot-wrapper.listening .v-bar { animation: eqBounce 0.45s ease-in-out infinite alternate; }
 
-.bot-wrapper.listening .ear {
-  stroke: var(--accent);
-}
-
-.bot-wrapper.listening .v-bar {
-  animation: eqBounce 0.45s ease-in-out infinite alternate;
-}
-
-/* Speaking State */
 .bot-wrapper.speaking #leftEye,
-.bot-wrapper.speaking #rightEye {
-  fill: var(--cyan);
-}
-
+.bot-wrapper.speaking #rightEye { fill: var(--cyan); }
 .bot-wrapper.speaking .v-bar {
   fill: var(--cyan);
   animation: eqBounce 0.25s ease-in-out infinite alternate;
@@ -264,7 +255,7 @@ body {
 }
 
 .chat-log {
-  height: 155px;
+  height: 165px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -274,23 +265,10 @@ body {
   padding-right: 4px;
 }
 
-.msg.user {
-  color: #ffffff;
-}
-
-.msg.bot {
-  color: #c8c8d4;
-}
-
-.msg.user .tag {
-  color: var(--cyan);
-  font-weight: 700;
-}
-
-.msg.bot .tag {
-  color: var(--accent);
-  font-weight: 700;
-}
+.msg.user { color: #ffffff; }
+.msg.bot { color: #c8c8d4; }
+.msg.user .tag { color: var(--cyan); font-weight: 700; }
+.msg.bot .tag { color: var(--accent); font-weight: 700; }
 
 /* Quick Chips */
 .quick-chips {
@@ -308,7 +286,7 @@ body {
   border-radius: 999px;
   padding: 7px 13px;
   font-family: 'DotGothic16', sans-serif;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   letter-spacing: 1px;
   cursor: pointer;
   transition: 0.2s ease;
